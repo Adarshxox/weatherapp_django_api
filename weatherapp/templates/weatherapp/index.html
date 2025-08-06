@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherapp</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body style="background-image: url('{{ image_urls }}'); background-size: cover; background-repeat: no-repeat;">
+
+    <div class="container">
+        <h1>Weather App</h1>
+
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="city">Enter City Name:</label>
+                <input type="text" name="city" id="city" class="form-control" placeholder="City Name">
+            </div>
+            <button type="submit" class="btn btn-primary">Get Weather</button>
+        </form>
+        <div class="weather">
+            <div class="left">
+                <h2>{{ temp }}&#176; C</h2>
+                <h3>{{ city }}</h3>
+
+            </div>
+            <div class="right">
+                <div class="icon">
+                    <p><img src="http://openweathermap.org/img/wn/{{ icon }}@2x.png" width="100px"></p>
+                </div>
+                <div class="condition">
+                    <p>{{ description }}</p>
+                    <p>{{ day }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    {% if exception_occurred %}
+    <script async src="https://cse.google.com/cse.js?cx=52bfe8405368f481d">
+    </script>
+    {% endif %}
+</body>
+
+</html>
